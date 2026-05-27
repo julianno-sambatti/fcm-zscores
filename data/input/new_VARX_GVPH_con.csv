@@ -1,0 +1,13 @@
+id,varName,IO
+1,PLOT_ID,N
+2,GVPH_con,Y
+3,SVProb_AS,X
+4,SVProb_BF,X
+5,SVProb_BS,X
+6,SVProb_GB,X
+7,SVProb_NS,X
+8,SVProb_OH,X
+9,SVProb_SM,X
+10,SVProb_TL,X
+11,SVProb_WB,X
+12,SVProb_YB,X

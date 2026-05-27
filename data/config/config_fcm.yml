@@ -1,0 +1,33 @@
+data_path: ./data/input
+out_path: ./data/out_fcm
+filename: 1to9_SV_fall23.csv
+varnames:
+- BPH
+optimization: false
+centres_min: 4
+centres_max: 20
+nstart: 5
+seed: 42
+chosen_classes:
+  BPH: 6
+  GVPH: 6
+  GVPH_con: 20
+  GVPH_dec: 20
+  MVPH: 7
+  MVPH_con: 8
+  MVPH_dec: 5
+  NMVPH: 7
+  NMVPH_con: 8
+  NMVPH_dec: 5
+  HL: 18
+  M3D: 15
+  M3H: 12
+  MBDBH: 12
+  mHt3LD: 19
+  MTDBH: 17
+  MTHTLD: 20
+  QMHTLD: 20
+  QMD: 14
+  S2DBH: 15
+  S2HT: 10
+  SPH: 6

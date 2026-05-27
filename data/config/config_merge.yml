@@ -1,0 +1,53 @@
+# fcm_lda_zscores -- merge config (alternative predictor set, same FCM
+# classifications)
+#
+# Use case: you already ran FCM on one predictor dataset and have
+# <varname>_fcm.csv files under src_out_fcm_path. You now want to run
+# LDA/zscores against a DIFFERENT predictor dataset for the same
+# observations (joined by plot_id) without re-running FCM.
+#
+# This step:
+#   1) reads each <src_out_fcm_path>/<varname>/<varname>_fcm.csv
+#   2) keeps only [plot_id, varname (target), <varname>_fcm_class]
+#   3) merges those columns into the new predictor dataset on plot_id
+#   4) writes <dst_out_fcm_path>/<varname>/<varname>_fcm.csv
+#
+# The output is drop-in for the existing LDA step. To consume it:
+#   config_lda.yml     out_fcm_path: "<dst_out_fcm_path>"
+#   config_zscores.yml data_filename: "<new_data_filename>"
+
+# --- source: where existing FCM cluster files live --------------------------
+src_out_fcm_path: "./data/out_fcm"
+
+# --- new predictor dataset --------------------------------------------------
+# Same observations (must share plot_id values), different predictor columns.
+new_data_path:     "./data/input"
+new_data_filename: "1to9_leg_efi_LD.csv"
+
+# --- destination ------------------------------------------------------------
+# A separate folder so the original out_fcm/ stays intact.
+dst_out_fcm_path: "./data/out_fcm_alt"
+
+# --- join key ---------------------------------------------------------------
+plot_id: "PLOT_ID"
+
+# --- targets ----------------------------------------------------------------
+# Variables to merge. Each needs an existing <varname>_fcm.csv under
+# src_out_fcm_path.
+varnames:
+  - BPH
+  - GVPH
+  - GVPH_con
+  - GVPH_dec
+  - HL
+  - M3D
+  - M3H
+  - MBDBH
+  - mHt3LD
+  - MTDBH
+  - MTHTLD
+  - QMHTLD
+  - QMD
+  - S2DBH
+  - S2HT
+  - SPH

@@ -1,0 +1,8 @@
+input_path: ./data/input
+lda_path: ./data/lda
+zscores_path: ./data/zscores
+data_filename: 1to9_SV_fall23.csv
+varnames:
+- BPH
+plot_id: PLOT_ID
+suffix: _v1

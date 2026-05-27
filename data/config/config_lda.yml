@@ -1,0 +1,7 @@
+input_path: ./data/input
+out_fcm_path: ./data/out_fcm
+lda_path: ./data/lda
+varnames:
+- BPH
+train_frac: 0.7
+seed: 1

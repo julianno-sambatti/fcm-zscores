@@ -1,0 +1,22 @@
+# Python dependencies for the orchestrator AND every subprocess it
+# invokes (run_parallel.py and calc_zscores.py). Same env should be
+# used end-to-end so the orchestrator's subprocess calls inherit these.
+# Install with:  pip install -r requirements_agent.txt
+
+# Orchestrator core
+ruamel.yaml>=0.18          # round-trip YAML so we don't strip comments
+                           # from config_fcm.yml each run
+
+# Inherited from existing pipeline scripts; required because we invoke
+# them as subprocesses using the same Python interpreter.
+pyyaml>=6.0                # run_parallel.py imports yaml
+pandas>=2.0                # calc_zscores.py imports pandas
+numpy>=1.24                # calc_zscores.py imports numpy
+
+# Optional: only needed if you use the LLM agent picker (--agent).
+# The numeric picker (default) does not require this.
+claude-agent-sdk>=0.1.40
+
+# Optional: only needed if you want to run the Streamlit GUI
+# (streamlit_app.py). The CLI does not require this.
+streamlit>=1.30
